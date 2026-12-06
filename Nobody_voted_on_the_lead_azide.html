@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nobody Voted on the Lead Azide: Who Gets a Say When Risk Is Imposed</title>
+<meta name="description" content="An op-ed on the Iowa Army Ammunition Plant lead azide detonation: a good outcome is not the same as an accountable decision.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%84%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f2f4f3; --ink:#1a2230; --mute:#58657a; --rule:#cbd3d8;
+  --link:#17507f; --hi:#a85d08; --redact:#12161d; --wash:#e6ebea;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:"Archivo",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#10151c; --ink:#e7ecf1; --mute:#9aa7b8; --rule:#2a3441;
+    --link:#86b9ea; --hi:#e3a548; --redact:#03060a; --wash:#18202a; color-scheme:dark;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1.5rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:1.2rem;line-height:1.65;
+  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:var(--hi);z-index:9}
+a{color:var(--link);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--hi);outline-offset:3px;border-radius:2px}
+.wrap{max-width:41rem;margin:0 auto;padding:0 1.25rem}
+header{padding:4.5rem 0 2rem;border-bottom:1px solid var(--rule)}
+.kicker{font-family:var(--sans);font-size:.95rem;color:var(--mute);margin:0 0 1.2rem}
+h1{font-family:var(--sans);font-weight:800;font-size:clamp(2.2rem,6.4vw,3.6rem);line-height:1.02;letter-spacing:-.03em;margin:0 0 1.2rem}
+.dek{font-size:1.35rem;line-height:1.45;color:var(--mute);margin:0}
+.dek strong{color:var(--ink);font-weight:600}
+h2{font-family:var(--sans);font-weight:700;font-size:1.65rem;letter-spacing:-.02em;line-height:1.15;margin:3.2rem 0 1rem}
+p{margin:0 0 1.15rem}
+main p:first-of-type::first-line{font-weight:600}
+nav.toc{font-family:var(--sans);font-size:.95rem;display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;margin:1.6rem 0 0}
+nav.toc a{color:var(--mute)}
+nav.toc a:hover{color:var(--ink)}
+/* timeline */
+figure{margin:2rem 0}
+figcaption{font-family:var(--sans);font-size:.9rem;color:var(--mute);margin-top:.8rem}
+.tl{list-style:none;margin:0;padding:0;font-family:var(--sans);font-size:.95rem}
+.tl li{display:grid;grid-template-columns:5.2rem 1fr;gap:.2rem .9rem;padding:.7rem 0;border-top:1px solid var(--rule)}
+.tl time{font-weight:700;grid-row:span 2}
+.tl .ev{line-height:1.35}
+.tl .track{display:flex;align-items:center;gap:.6rem;font-size:.85rem;color:var(--mute)}
+.tl .fill{height:.6rem;background:var(--link);border-radius:1px;min-width:3px;transition:width .8s ease}
+.tl li.key .fill{background:var(--hi)}
+.tl li.end .fill{background:var(--ink);min-width:6px}
+/* redactions */
+.reds{margin:1.8rem 0;display:grid;gap:.7rem}
+.red{all:unset;box-sizing:border-box;cursor:pointer;display:block;padding:.85rem 1rem;background:var(--redact);color:var(--redact);
+  font-family:var(--sans);font-size:1rem;border:2px solid var(--redact);border-radius:2px;user-select:none;transition:background .25s,color .25s}
+.red[aria-expanded=true]{background:var(--wash);color:var(--ink);border-color:var(--hi);user-select:text}
+.red b{display:block}
+.red:not([aria-expanded=true]) b{color:#c5ccd6}
+@media (prefers-color-scheme:dark){.red:not([aria-expanded=true]) b{color:#8793a5}}
+.red span{display:block;font-weight:400;margin-top:.3rem;font-size:.92rem}
+.red:not([aria-expanded=true]) span{display:none}
+.hint{font-family:var(--sans);font-size:.88rem;color:var(--mute);margin:-.4rem 0 1.4rem}
+ol.asks{padding-left:1.4rem}
+ol.asks li{margin-bottom:.9rem;padding-left:.3rem}
+ol.asks strong{font-family:var(--sans);font-weight:700;font-size:1.05rem}
+blockquote{margin:2rem 0;padding:.2rem 0 .2rem 1.3rem;border-left:4px solid var(--hi);font-size:1.4rem;line-height:1.4;font-style:italic}
+footer{margin-top:4rem;padding:2rem 0 4rem;border-top:1px solid var(--rule);font-family:var(--sans);font-size:.95rem;line-height:1.55}
+footer h2{font-size:1.15rem;margin:0 0 .8rem}
+footer ol{padding-left:1.3rem;margin:0 0 1.6rem}
+footer li{margin-bottom:.35rem}
+.src{color:var(--mute)}
+.cta{display:block;padding:1.1rem 1.2rem;background:var(--wash);border:1px solid var(--rule);border-left:4px solid var(--hi);text-decoration:none;color:var(--ink);border-radius:2px}
+.cta:hover{border-color:var(--hi)}
+.cta b{display:block;font-size:1.05rem;color:var(--link);text-decoration:underline;text-underline-offset:.2em}
+@media (max-width:30rem){body{font-size:1.1rem}.tl li{grid-template-columns:4.3rem 1fr}}
+@media print{#bar,nav.toc{display:none}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<div id="bar" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap">
+    <p class="kicker">Op-ed on the Iowa Army Ammunition Plant detonation, written with AI assistance and checked against reporting through December 5, 2026</p>
+    <h1>Nobody voted on the lead azide</h1>
+    <p class="dek">The blast went well. <strong>A good outcome is not the same as an accountable decision</strong>, and the people who carried the risk were not shown the reasoning.</p>
+    <nav class="toc" aria-label="Sections">
+      <a href="#framing">How it’s told</a>
+      <a href="#ai">The AI’s part</a>
+      <a href="#record">The record</a>
+      <a href="#who">Who decides, who pays</a>
+      <a href="#stronger">A stronger framing</a>
+      <a href="#sources">Sources</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<p>On November 25, the U.S. Army detonated about 10,000 pounds of degraded lead azide in Middletown, Iowa. So far, the results are good. EPA reported that <a href="https://www.epa.gov/node/301856">every air sample released came back non-detect for lead</a>, and an <a href="https://www.cbsnews.com/chicago/news/university-iowa-independent-sampling-lead-azide-detonation-army-explosion/">independent University of Iowa team</a> found no increase in lead in air, water or on surfaces. If the question is “did the blast hurt anyone?”, the early answer is no.</p>
+<p>That is the wrong question. A good outcome is not the same as a good decision, and it says nothing about who was allowed to see the reasoning, question it, or be paid when it went wrong.</p>
+
+<h2 id="framing">How the story is usually told</h2>
+<p>There are two dominant versions. In the first, an opinion column in the Guardian by Francine Prose calls the blast a reckless “poison bomb,” suggests Iowa may have been punished for voting Democratic, and says the Army had no good reason to act when it did. In the second, the administration calls it a tremendous success, and officials frame the choice as a controlled detonation versus a spontaneous one.</p>
+<p>Both treat November 25 as the decision. Both are partly wrong on specifics. The Army did give reasons for its timing: <a href="https://www.army.mil/article/297039/public_safety_advisory_controlled_mitigated_detonation_of_unstable_lead_azide_at_iowa_army_ammunition_plant">crystallized material, cold weather and wind forecasts</a>. The column’s claim of hundreds of miles of danger is not supported either; the Army’s modeling reached <a href="https://iowacapitaldispatch.com/2026/11/18/u-s-army-is-scheduled-to-detonate-lead-azide-near-middletown-elevating-risk-for-lead-in-air/">roughly 100 miles under some conditions</a>. But the official story has its own gap. “Controlled versus spontaneous” hides the question that matters: why that choice, and who got to examine it?</p>
+
+<h2 id="ai">Where the AI helped, and where it didn’t</h2>
+<p>I used Claude to check the column claim by claim. It was fast and useful at verifying events, dates and monitoring data, and at separating settled science (there is <a href="https://www.cdc.gov/lead-prevention/about/">no identified safe blood lead level in children</a>) from speculation about motive.</p>
+<p>It was weaker in three ways. First, when I asked for the best case for the Army, it leaned on the Army’s own assertions, for example that chemical neutralization was too risky, without noting that the same claim was disputed. Second, it adopted the November frame and missed the longer story until I pushed for data. Third, it initially understated the scope of the shelter-in-place order, which covered <a href="https://www.nbcchicago.com/news/local/armys-lead-azide-detonation-in-iowa-timing-latest-exposure-map-and-more/4021194/">a 20-mile radius</a>, not just the evacuation zone. The AI corrected each of these when challenged, but the lesson is plain: an AI answers the question as framed, and the usual framing here is too narrow.</p>
+
+<h2 id="record">What the record actually shows</h2>
+<p>The problem was found on <a href="https://www.army.mil/article/297039/public_safety_advisory_controlled_mitigated_detonation_of_unstable_lead_azide_at_iowa_army_ammunition_plant">March 11</a>, 259 days before the blast. A panel including Army, Johns Hopkins and EPA specialists <a href="https://www.iowapublicradio.org/environment/2026-11-24/army-blast-unstable-lead-azide-contractor-chemical-treatment-plan">reportedly voted on March 19 to recommend chemical neutralization</a> as the safest treatment, according to the contractor’s timeline. On May 8, four days after the contractor submitted a detailed plan, the Secretary of the Army selected in-place detonation.</p>
+
+<figure>
+  <ol class="tl" aria-label="Timeline: days remaining before the November 25 detonation">
+    <li><time>Sept 2025</time><span class="ev">The plant’s operator asks a contractor about chemically neutralizing the lead azide</span><span class="track"><i class="fill" data-w="100"></i>about 14 months out</span></li>
+    <li class="key"><time>Mar 11</time><span class="ev">Inspection finds partial crystallization</span><span class="track"><i class="fill" data-w="60.7"></i>259 days</span></li>
+    <li><time>Mar 19</time><span class="ev">Expert panel reportedly recommends chemical neutralization</span><span class="track"><i class="fill" data-w="58.8"></i>251 days</span></li>
+    <li class="key"><time>May 8</time><span class="ev">Army Secretary selects in-place detonation</span><span class="track"><i class="fill" data-w="47.1"></i>201 days</span></li>
+    <li><time>Sept 29</time><span class="ev">Third emergency storage permit, valid through Dec 26</span><span class="track"><i class="fill" data-w="13.3"></i>57 days</span></li>
+    <li><time>Nov 13</time><span class="ev">EPA issues the detonation permit</span><span class="track"><i class="fill" data-w="2.8"></i>12 days</span></li>
+    <li class="end"><time>Nov 25</time><span class="ev">Detonation, about 9 a.m.</span><span class="track"><i class="fill" data-w="0"></i>day zero</span></li>
+  </ol>
+  <figcaption>Bar length shows days remaining before the blast. Day counts are my arithmetic from reported dates.</figcaption>
+</figure>
+
+<p>The Army now says its experts <a href="https://www.yahoo.com/news/science/articles/warning-signs-iowa-plant-emerged-230449609.html">found the chemical procedures too risky</a>. I could not find the test data behind that conclusion, and Senator Duckworth’s letter <a href="https://www.duckworth.senate.gov/news/press-releases/duckworth-leads-call-for-full-investigation-into-armys-mismanagement-of-lead-azide-at-iowa-army-ammunition-plant">asks for exactly that analysis</a>.</p>
+<p>There is also a longer lead-up. Reporting by the New York Times shows the plant’s operator <a href="https://www.inquirer.com/news/nation-world/iowa-explosion-toxic-material-timeline-20261126.html">sought chemical neutralization quotes in September 2025</a>, while the liquid keeping the explosive stable was evaporating. The Army says it learned of the danger in March.</p>
+<p>Meanwhile, the public learned late. Plant officials held an October open house for Middletown, but <a href="https://www.washingtonpost.com/climate-environment/2026/11/25/iowa-town-awaits-us-armys-planned-detonation-lead-azide-stockpile/">most Iowans, including the governor, did not learn of the plan until November</a>. The decision came about 201 days before the blast. The permit that allowed it was an emergency permit, and the appeals court noted that <a href="https://washingtontimes.com/news/2026/nov/23/appeals-court-lifts-blockade-armys-detonation-explosives-iowa">the emergency meant no public comment period was required</a>. Yet that “emergency” had been running through three storage permits for nearly nine months, and Iowa, the only state without its own hazardous-waste permitting authority, <a href="https://www.lawfaremedia.org/article/military-emergencies-and-environmental-law--the-iowa-munitions-blast">had EPA decide in its place</a>. Officials in neighboring states said they <a href="https://www.kcur.org/health/2026-11-24/when-the-army-detonates-lead-azide-in-iowa-will-the-plume-reach-missouri">had no say in the timing</a>.</p>
+
+<h2 id="who">Who decides, and who pays</h2>
+<p>The people who decided were a small group of federal officials. The people who bore the risk were Middletown’s few hundred residents, evacuated from a five-mile zone; the <a href="https://www.kcrg.com/2026/11/24/iowa-ag-secretary-says-farmers-must-be-compensated-damage-middletown-detonation/">estimated 350 farms</a> in Iowa and Missouri; and everyone within 20 miles told to shelter in place. The Army has promised to pay for blast damage and to clean any yard testing above its lead threshold. That is real. But farmers seeking compensation must <a href="https://www.usda.gov/about-usda/disaster-resource-center/iowa-resources">file with the Army’s own legal office and document their own losses</a>. The decision-maker is also the claims adjudicator, and the claimant carries the burden of proof.</p>
+<p>The economics deserve a plain statement. The direct dollars involved appear to be in the low tens of millions. Three numbers decide whether detonation was the right trade, and none is public:</p>
+
+<div class="reds">
+  <button class="red" type="button" aria-expanded="false"><b>The cost of neutralizing all 68 drums</b><span>I found only a contract’s initial obligation, which is not the cost of the job.</span></button>
+  <button class="red" type="button" aria-expanded="false"><b>The chance of an accident during chemical treatment</b><span>The Army says its panel found too great a risk. The panel’s test data hasn’t been published.</span></button>
+  <button class="red" type="button" aria-expanded="false"><b>The damage from an uncontrolled blast</b><span>The Army’s assessment describes the release qualitatively. I found no published probability or damage estimate.</span></button>
+</div>
+<p class="hint">Select a bar to see what is known. As of December 5, 2026, none of the three has been released.</p>
+
+<p>Claims that the Army chose detonation to save money, or that it was a political act, are untested. The honest position is that we cannot tell.</p>
+
+<h2 id="stronger">A stronger framing</h2>
+<p>The argument I am making is narrower than “the Army was wrong.” It may well have been right. A panel reached a view, the Army reached another, and the outcome was good. My claim is that <strong>people who bear the cost of an imposed risk are owed more than a good outcome.</strong> They are owed three things.</p>
+<ol class="asks">
+  <li><strong>Published reasoning.</strong> When an agency rejects an alternative, such as chemical neutralization, it should release its test data and rationale to an independent reviewer and, where safety allows, to the public. “Trust us, experts agreed” is a conclusion, not evidence.</li>
+  <li><strong>A voice before the point of no return.</strong> I am not proposing a local veto. A spontaneous explosion would also have fallen on these same residents, and no vote changes chemistry. But the decision was made roughly 200 days before the blast. A comment period of weeks, or a standing review by state and local officials, fits inside that window.</li>
+  <li><strong>Compensation set up in advance.</strong> Baseline testing was done here, which helps. But the burden of proof should sit with the agency, and claims should be decided outside the chain of command that made the call.</li>
+</ol>
+<p>The objection is that emergencies cannot wait for hearings. That is true on the last day. It is much less true when the same emergency has been running since March.</p>
+<blockquote>When the reasoning behind a high-stakes decision stays behind closed doors, the public cannot tell a sound judgment from a lucky one.</blockquote>
+<p>The detonation appears to have gone well. That should not end the conversation. Next time, the people living downwind should not have to take it on faith.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2 id="sources">Sources</h2>
+    <p class="src">Every link in the text opens the source below. Several details (the March panel vote, the May 8 decision date, the 2025 quotes) come from news reports of court filings and contractor records, not the filings themselves, and the Army disputes some characterizations. Primary documents to consult: the Eighth Circuit docket, Col. Teller’s declaration, the Army letter filed in court, and the Duckworth letter.</p>
+    <ol>
+      <li><a href="https://www.epa.gov/node/301856">EPA news release: air cassette results, all non-detect (Nov. 29)</a></li>
+      <li><a href="https://www.cbsnews.com/chicago/news/university-iowa-independent-sampling-lead-azide-detonation-army-explosion/">CBS News (AP): independent University of Iowa team finds no toxic plume</a></li>
+      <li><a href="https://www.army.mil/article/297039/public_safety_advisory_controlled_mitigated_detonation_of_unstable_lead_azide_at_iowa_army_ammunition_plant">U.S. Army: public safety advisory on the controlled detonation</a></li>
+      <li><a href="https://iowacapitaldispatch.com/2026/11/18/u-s-army-is-scheduled-to-detonate-lead-azide-near-middletown-elevating-risk-for-lead-in-air/">Iowa Capital Dispatch: planned detonation and lead-in-air risk</a></li>
+      <li><a href="https://www.cdc.gov/lead-prevention/about/">CDC: about childhood lead poisoning prevention</a></li>
+      <li><a href="https://www.nbcchicago.com/news/local/armys-lead-azide-detonation-in-iowa-timing-latest-exposure-map-and-more/4021194/">NBC Chicago: detonation timing, exposure map and alerts</a></li>
+      <li><a href="https://www.iowapublicradio.org/environment/2026-11-24/army-blast-unstable-lead-azide-contractor-chemical-treatment-plan">Iowa Public Radio: Army chose to blast days after contractor submitted a treatment plan</a></li>
+      <li><a href="https://www.yahoo.com/news/science/articles/warning-signs-iowa-plant-emerged-230449609.html">Yahoo News: warning signs at the plant emerged months before the Army says it knew</a></li>
+      <li><a href="https://www.duckworth.senate.gov/news/press-releases/duckworth-leads-call-for-full-investigation-into-armys-mismanagement-of-lead-azide-at-iowa-army-ammunition-plant">Sen. Duckworth: call for a full investigation of the Army’s management of lead azide</a></li>
+      <li><a href="https://www.inquirer.com/news/nation-world/iowa-explosion-toxic-material-timeline-20261126.html">Philadelphia Inquirer (New York Times): the Army knew much earlier of the risk</a></li>
+      <li><a href="https://www.washingtonpost.com/climate-environment/2026/11/25/iowa-town-awaits-us-armys-planned-detonation-lead-azide-stockpile/">Washington Post: Army detonates 10,000 pounds of degrading lead explosives</a></li>
+      <li><a href="https://washingtontimes.com/news/2026/nov/23/appeals-court-lifts-blockade-armys-detonation-explosives-iowa">Washington Times: appeals court lifts blockade on the detonation</a></li>
+      <li><a href="https://www.lawfaremedia.org/article/military-emergencies-and-environmental-law--the-iowa-munitions-blast">Lawfare: military emergencies and environmental law</a></li>
+      <li><a href="https://www.kcur.org/health/2026-11-24/when-the-army-detonates-lead-azide-in-iowa-will-the-plume-reach-missouri">KCUR / St. Louis Public Radio: will the plume reach Missouri?</a></li>
+      <li><a href="https://www.kcrg.com/2026/11/24/iowa-ag-secretary-says-farmers-must-be-compensated-damage-middletown-detonation/">KCRG: Iowa ag secretary says farmers must be compensated</a></li>
+      <li><a href="https://www.usda.gov/about-usda/disaster-resource-center/iowa-resources">USDA: resources for farmers and ranchers in Iowa</a></li>
+    </ol>
+    <a class="cta" href="https://claude.ai/artifact/PdgLrYx5TzLfzAEJpkJA3n" rel="noopener">
+      <b>Read or comment on the original draft in Claude</b>
+      This page was built from the Claude document of the same name.
+    </a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var bar=document.getElementById('bar');
+  function prog(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;bar.style.width=(m>0?h.scrollTop/m*100:0)+'%'}
+  addEventListener('scroll',prog,{passive:true});prog();
+  document.querySelectorAll('.red').forEach(function(b){
+    b.addEventListener('click',function(){b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')==='true'?'false':'true')});
+  });
+  var fills=document.querySelectorAll('.fill');
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function set(){fills.forEach(function(f){f.style.width=f.dataset.w*0.55+'%'})}
+  if(reduce||!('IntersectionObserver' in window)){set()}
+  else{
+    fills.forEach(function(f){f.style.width='0'});
+    new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){set();o.disconnect()}})},{threshold:.3}).observe(document.querySelector('.tl'));
+  }
+})();
+</script>
+</body>
+</html>
